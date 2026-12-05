@@ -60,8 +60,8 @@ namespace Unio
         {
             CheckAndResizeBuffer(sizeHint);
 
-            var ptr = (T*)buffer.GetUnsafeReadOnlyPtr();
-            ptr += sizeof(T) * offset;
+            var ptr = (T*)buffer.GetUnsafePtr();
+            ptr += offset;
             // var memoryManager = new NativeArrayMemoryManager<T>(ptr, sizeHint);
             memoryManager.Ptr = ptr;
             memoryManager.Length = buffer.Length - offset;
@@ -126,7 +126,7 @@ namespace Unio
             if (offset > 0)
             {
                 var bytesToCopy = offset * sizeof(T);
-                UnsafeUtility.MemCpy(buffer.GetUnsafePtr(), newArray.GetUnsafePtr(), bytesToCopy);
+                UnsafeUtility.MemCpy(newArray.GetUnsafePtr(), buffer.GetUnsafePtr(), bytesToCopy);
             }
             buffer.Dispose();
             buffer = newArray;
